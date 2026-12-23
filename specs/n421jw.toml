@@ -1,0 +1,151 @@
+# N421JW: Private A319 Executive, "Navy Swoosh" (concept C).
+# White aircraft with a navy swoosh that widens aft into a navy fin, plus an ice-silver accent stripe.
+#
+# This is the regression spec: building it must reproduce the installed N421JW package
+# (see tests/regress_n421jw.py). Format reference: references/design-spec.md.
+#
+# Coordinates are aircraft metres in kit-FBX space:
+#   y = longitudinal (nose -11.85 .. tail +22.1 on the A319), z = up, +x = port (left).
+
+spec_version = 1
+
+[livery]
+id = "n421jw-exec"
+creator = "jw"
+name = "Private A319 Executive N421JW (Navy Swoosh)"
+registration = "N421JW"
+
+[aircraft]
+type = "A319"
+engine = "IAE"
+wing = "SL"
+cabin = "Cabin_A319_SD"
+
+[kit]
+hide_bare_metal = true            # dark livery: paint over the kit's bare-metal plates (gotcha 9)
+
+# livery.cfg [FLTSIM] Fenix options (references/fenix-2024-format.md). atc_id comes from livery.registration.
+[fnx]
+fnx_acp_type = 1
+fnx_adirs_type = 1
+fnx_baro_unit = 1
+fnx_brake_fans_enabled = 1
+fnx_bulk_cargo_enabled = 1
+fnx_cargo_heat_enabled = 1
+fnx_dcdu_enabled = 1
+fnx_ddrmi_enabled = 0
+fnx_default_acceleration_altitude_ft = 1
+fnx_efb_mount_type = 1
+fnx_emergency_exits_type = 0
+fnx_front_window_type = 0
+fnx_rear_window_type = 0
+fnx_hubcaps_enabled = 1
+fnx_isis_type = 1
+fnx_metric_standby_enabled = 0
+fnx_registration_panel_enabled = 1
+fnx_selcal_code = "DK-HM"
+fnx_standby_type = 0
+fnx_takeoff_shift_unit = 1
+fnx_weight_unit = 1
+fnx_wifi_antenna_type = 2
+fnx_wingbox_type = 1
+
+[atc]
+atc_airline = ""
+icao_airline = ""
+atc_parking_types = "RAMP,GATE"
+
+[palette]
+navy  = "#0E1F3D"   # 14, 31, 61
+white = "#F6F7F9"   # 246, 247, 249
+ice   = "#9FB4C7"   # 159, 180, 199
+
+[paint]
+base = "white"                    # starting colour for every painted texel, and for unpainted texels
+flat = { STABS = "navy" }         # parts painted in one colour with no mesh (the kit has no stabiliser mesh)
+
+# ---- curves (side view, [y, z] metres) ---------------------------------------
+[curves.swoosh_edge]              # navy/white boundary on the fuselage
+bezier = [[-10.5, -1.45], [2.0, -0.95], [10.6, 0.60], [17.4, 3.75]]
+below = -5.0                      # boundary height forward of the curve (all white)
+above = 50.0                      # boundary height aft of the curve (all navy)
+
+[curves.accent]                   # centreline of the ice stripe: the swoosh edge moved up by gap + width/2
+offset = { curve = "swoosh_edge", distance = 0.145 }   # 0.09 gap + 0.11 / 2
+
+[curves.fin_accent]               # continues the accent from where it crosses the crown up to the fin tip
+bezier = [{ on = "accent", z = 3.14 }, { dy = 2.4, z = 4.6 }, [20.55, 9.25]]
+
+# ---- layers, painted in order --------------------------------------------------
+# Each layer: parts it applies to, a colour, a shape, and optional hard clips (where / unless).
+
+[[layers]]
+name = "swoosh"
+parts = ["FUSE_1", "FUSE_2", "FUSE_3", "TAIL"]
+color = "navy"
+shape = { below = "swoosh_edge" }
+
+[[layers]]
+name = "fin"
+parts = ["TAIL"]
+color = "navy"
+shape = "all"
+where = { y_gt = 13.5, z_gt = 3.30 }
+
+[[layers]]
+name = "fin root"                 # dorsal fillet in navy so no white wedge runs up the fin (gotcha 14)
+parts = ["TAIL"]
+color = "navy"
+shape = "all"
+where = { y_gt = 13.5, z_gt = 2.90 }
+
+[[layers]]
+name = "accent stripe"
+parts = ["FUSE_1", "FUSE_2", "FUSE_3"]
+color = "ice"
+shape = { stripe = "accent", width = 0.11, near = "swoosh_edge", near_dz = 0.6 }
+
+[[layers]]
+name = "accent stripe (tail cone)"
+parts = ["TAIL"]
+color = "ice"
+shape = { stripe = "accent", width = 0.11, near = "swoosh_edge", near_dz = 0.6 }
+unless = { z_gt = 2.55 }          # keep the fuselage stripe off the dorsal fillet / fin root
+
+[[layers]]
+name = "fin accent stripe"
+parts = ["TAIL"]
+color = "ice"
+shape = { stripe = "fin_accent", width = 0.20 }
+where = { y_gt = 13.5, z_gt = 3.30 }
+
+[[layers]]
+name = "registration"             # painted on; atc_id only drives ATC and the cockpit plate (gotcha 13)
+parts = ["FUSE_2", "FUSE_3"]
+color = "white"
+shape = { text = "N421JW", font = "DejaVuSans-Bold.ttf", center = [15.55, 1.95], height = 0.36 }
+where = { abs_x_gt = 0.8 }        # fuselage sides only
+
+[[layers]]
+name = "engine cowling"
+parts = ["IAE"]
+color = "navy"
+shape = "all"
+
+[[layers]]
+name = "cowling lip"
+parts = ["IAE"]
+color = "ice"
+shape = { band = "y", center = -1.79, half_width = 0.10 }
+
+[[layers]]
+name = "sharklets"
+parts = ["Sharklets"]
+color = "navy"
+shape = "all"
+
+[[layers]]
+name = "sharklet tips"
+parts = ["Sharklets"]
+color = "ice"
+shape = { above = "z", value = 3.62 }

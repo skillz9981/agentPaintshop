@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aircraft Capture Tool preset for the three MSFS 2024 livery thumbnails (gotcha 16).
+     Developer Mode > Tools > Aircraft Capture Tool > Load Custom Set, choose an output folder, Capture.
+     thumbnail.png and thumbnail_button.png use the sim's own cameras and worked for N421JW.
+     There is no camera named "Side": thumbnail_side.png uses a custom camera turned 90 degrees to look at the
+     aircraft broadside. That camera is a starting point, not tested; adjust Yaw/Offset/Fov in the tool until
+     the profile fills the frame, then save the set. -->
+<ThumbnailFile Version="2.0">
+	<ThumbnailGroup SubFolder="">
+		<Thumbnail Width="720" Height="344" Camera="Thumbnail" CaptureAlpha="0" File="thumbnail.png" MakeUniqueFilename="0" ShowsGround="1" ShowsHangar="0" CloseHangarDoors="0" OptimiseCamera="1"/>
+		<Thumbnail Width="830" Height="260" Camera="ThumbnailButton" CaptureAlpha="1" File="thumbnail_button.png" MakeUniqueFilename="0" ShowsShootingScene="0" ShowsShootingSceneLights="1" ShowsWorld="0" ShowsSunLight="1" DrawOutline="0" OutlineWidth="1" OptimiseCamera="1" OptimisationType="InterestingPoints"/>
+		<Thumbnail Width="930" Height="340" Camera="Thumbnail" CaptureAlpha="1" File="thumbnail_side.png" MakeUniqueFilename="0" ShowsShootingScene="0" ShowsShootingSceneLights="1" ShowsWorld="0" ShowsSunLight="1" DrawOutline="0" OutlineWidth="1" OptimiseCamera="1" OptimisationType="InterestingPoints">
+			<CustomCamera OffsetX="0.00" OffsetY="0.50" OffsetZ="0.00" Yaw="1.570796327" Roll="0.000000000" Pitch="0.000000000" Fov="1.000000000" FovMultiplier="0.800000012" AlignWithGround="1"/>
+		</Thumbnail>
+	</ThumbnailGroup>
+</ThumbnailFile>

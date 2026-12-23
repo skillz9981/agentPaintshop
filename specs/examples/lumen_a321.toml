@@ -1,0 +1,96 @@
+# EXAMPLE (fictional airline): Lumen Air's alternate "bold tail" scheme on an A321 IAE with sharklets, drawn
+# on the A320 and retargeted (designed_for, gotcha 25). Same airline as lumen_a320.toml, different scheme, to
+# show a full-colour logo and starboard = "mirror". Modern layout: white fuselage, charcoal tail section cut by a diagonal with an
+# amber pinstripe, and a two-colour logo that keeps its own colours and faces the nose on both sides.
+spec_version = 1
+
+[livery]
+id = "lumen-a321"
+creator = "example"
+name = "Lumen Air A321 bold tail (example)"
+registration = "N321LU"
+
+[aircraft]
+type = "A321"
+engine = "IAE"
+wing = "SL"
+cabin = "Cabin_A321_TwoClass"
+designed_for = "A320"
+
+[kit]
+hide_bare_metal = true            # dark tail section (gotcha 9)
+
+[atc]
+atc_airline = "Lumen"
+icao_airline = ""
+atc_parking_types = "GATE,RAMP"
+
+[palette]
+white    = "#F6F7F9"
+charcoal = "#23272E"
+amber    = "#FFB703"
+
+[paint]
+base = "white"
+flat = { STABS = "charcoal" }
+
+[curves.tail_cut]                 # charcoal aft of this diagonal (below = nothing forward, above = all aft)
+bezier = [[14.2, -1.6], [15.2, 0.8], [15.9, 3.7]]
+below = -5.0
+above = 50.0
+
+[[layers]]
+name = "tail section"
+parts = ["FUSE", "TAIL"]
+color = "charcoal"
+shape = { below = "tail_cut" }
+
+[[layers]]
+name = "pinstripe"
+parts = ["FUSE", "TAIL"]
+color = "amber"
+shape = { stripe = "tail_cut", width = 0.12 }
+
+[[layers]]
+name = "fin logo"                 # no colour: the PNG's own colours; "mirror" keeps the chevrons pointing forward
+parts = ["TAIL"]
+shape = { image = "assets/lumen_chevrons.png", center = [21.3, 6.1], height = 2.8, starboard = "mirror" }
+
+[[layers]]
+name = "titles"
+parts = ["FUSE"]
+color = "charcoal"
+shape = { text = "LUMEN", font = "DejaVuSans-Bold.ttf", center = ["first_window", 2.30], height = 0.70, align = "forward" }
+# titles start at the first cabin window, clear of door 1L/1R; on starboard they end there
+where = { abs_x_gt = 0.8 }
+
+[[layers]]
+name = "registration"
+parts = ["FUSE"]
+color = "white"
+shape = { text = "N321LU", font = "DejaVuSans-Bold.ttf", center = [18.9, 1.85], height = 0.34 }
+where = { abs_x_gt = 0.8 }
+
+[[layers]]
+name = "engine cowling"
+parts = ["IAE"]
+color = "charcoal"
+shape = "all"
+
+[[layers]]
+name = "cowling lip"
+parts = ["IAE"]
+color = "amber"
+shape = { band = "y", center = -1.79, half_width = 0.08 }
+
+[[layers]]
+name = "sharklets"
+parts = ["Sharklets"]
+color = "charcoal"
+shape = "all"
+
+[[layers]]
+name = "sharklet tips"
+parts = ["Sharklets"]
+color = "amber"
+shape = { above = "z", value = 3.62 }

@@ -1,0 +1,87 @@
+# EXAMPLE (fictional airline): "Lumen Air" on an A320 CFM with sharklets.
+# Classic airline layout: white upper fuselage, grey belly, teal cheatline under the windows, teal fin with a
+# single-colour logo (tinted by the layer colour) and titles. Light livery, so the kit's bare metal stays.
+# Coordinates: A320 kit metres (nose -13.45, tail +24.23, crown 3.14, belly -1.0; +x = port).
+spec_version = 1
+
+[livery]
+id = "lumen-a320"
+creator = "example"
+name = "Lumen Air A320 (example)"
+registration = "N320LU"
+
+[aircraft]
+type = "A320"
+engine = "CFM"
+wing = "SL"
+
+[atc]
+atc_airline = "Lumen"
+icao_airline = ""
+atc_parking_types = "GATE,RAMP"
+
+[palette]
+white = "#F6F7F9"
+teal  = "#0F5E6B"
+grey  = "#C3C9D0"
+
+[paint]
+base = "white"
+flat = { STABS = "white" }
+
+[curves.belly_line]               # grey below this line
+bezier = [[-13.2, 0.10], [0.0, -0.45], [24.0, 1.10]]
+[curves.cheatline]                # centre of the teal stripe, just under the window line
+bezier = [[-13.0, 1.05], [2.0, 1.12], [17.0, 1.16], [23.6, 1.75]]
+
+[[layers]]
+name = "belly"
+parts = ["FUSE"]
+color = "grey"
+shape = { below = "belly_line" }
+
+[[layers]]
+name = "cheatline"
+parts = ["FUSE"]
+color = "teal"
+shape = { stripe = "cheatline", width = 0.24 }
+where = { abs_x_gt = 0.6 }
+
+[[layers]]
+name = "fin"
+parts = ["TAIL"]
+color = "teal"
+shape = "all"
+
+[[layers]]
+name = "fin logo"                 # alpha-only PNG: the layer colour paints it
+parts = ["TAIL"]
+color = "white"
+shape = { image = "assets/lumen_mark.png", center = [21.15, 6.25], height = 2.5 }
+
+[[layers]]
+name = "titles"
+parts = ["FUSE"]
+color = "teal"
+shape = { text = "LUMEN", font = "DejaVuSans-Bold.ttf", center = ["first_window", 2.30], height = 0.70, align = "forward" }
+# titles start at the first cabin window, clear of door 1L/1R; on starboard they end there
+where = { abs_x_gt = 0.8 }
+
+[[layers]]
+name = "registration"
+parts = ["FUSE"]
+color = "teal"
+shape = { text = "N320LU", font = "DejaVuSans-Bold.ttf", center = [17.4, 1.95], height = 0.34 }
+where = { abs_x_gt = 0.8 }
+
+[[layers]]
+name = "engine cowling"
+parts = ["CFM"]
+color = "teal"
+shape = "all"
+
+[[layers]]
+name = "sharklets"
+parts = ["Sharklets"]
+color = "teal"
+shape = "all"

@@ -1,0 +1,21 @@
+# Never commit Fenix / Microsoft material or anything derived from it
+kit/
+work/
+_livery_build/
+*.psb
+*.psd
+*.fbx
+*.FBX
+*.KTX2
+*.ktx2
+*.dds
+*.DDS
+*.npz
+*.npy
+overlay/
+renders/
+out/
+# Python
+__pycache__/
+*.pyc
+.venv/
