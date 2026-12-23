@@ -64,7 +64,7 @@ def render(spec, kit, texdir, out, views):
         if o.type != "MESH":
             continue
         part = canonical_part(o.name)
-        png = f"{texdir}/{part}.png"
+        png = os.path.abspath(f"{texdir}/{part}.png")     # Blender does not resolve relative paths from our folder
         if part in ("CFM", "IAE") and part != engine or not os.path.isfile(png):
             bpy.data.objects.remove(o); continue
         mat = bpy.data.materials.new(part); mat.use_nodes = True
