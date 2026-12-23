@@ -94,6 +94,8 @@ def doctor(kit):
     try:
         import bpy  # noqa: F401
         line(True, "bpy (Blender module: previews, mesh export)")
+        print("       (a NumPy 1.x / \"Unable to initialise audio\" message from Blender is harmless: only its audio part,\n"
+              "       which isn't used here, is affected)")
     except ImportError:
         line(False, "bpy (Blender module: previews, mesh export)", "pip install bpy==4.4.0 (needs Python 3.11)")
     from make_package import community_dir

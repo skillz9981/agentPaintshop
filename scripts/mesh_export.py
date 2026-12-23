@@ -5,16 +5,22 @@ Run (Blender as a Python module, `pip install bpy==4.4.0`):
 One folder per aircraft type (build_textures looks in work/mesh/<type>/). Object names are normalised
 (A320 kit: 'Fuse_1' -> FUSE_1).
 """
-import sys
-import bpy
-import bmesh
-import numpy as np
+import argparse
 import os
+import sys
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("out_dir", help="folder for the .npz files, e.g. work/mesh/A320")
+ap.add_argument("fbx", nargs="+", help="paint-kit FBX files")
+args = ap.parse_args()          # before the slow Blender import, so --help works without it
+
+import bpy  # noqa: E402
+import bmesh  # noqa: E402
+import numpy as np  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from variants import canonical_part  # noqa: E402
 
-args = sys.argv[sys.argv.index("--") + 1:]
-out_dir, fbxs = args[0], args[1:]
+out_dir, fbxs = args.out_dir, args.fbx
 os.makedirs(out_dir, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for fn in fbxs:

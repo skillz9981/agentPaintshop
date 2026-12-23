@@ -34,7 +34,8 @@ livery format and the gotchas.
   ever committed; everything generated stays in `work/` (git-ignored).
 - Python 3.11 and `pip install -r requirements.txt` (exact, tested versions), plus Blender's Python module
   (`pip install bpy==4.4.0`) for previews and the one-time mesh export. That bpy release needs Python 3.11; the
-  rest also installs on 3.12 to 3.14.
+  rest also installs on 3.12 to 3.14. Blender prints a long "compiled using NumPy 1.x" error and "Unable to initialise
+  audio" when it loads: that is harmless, because only its audio part is affected and nothing here uses it.
 - Claude Code, with this repository as a skill.
 - Disk and memory: the kit is ~25 GB unpacked; an 8K texture build peaks at ~5 GB RAM.
 
