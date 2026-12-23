@@ -4,6 +4,11 @@ A Claude skill for building **Fenix A319 / A320 / A321 liveries for Microsoft Fl
 from a prompt, a logo, or reference photos, through to an installed, native MSFS 2024 livery package.
 No MSFS SDK or Photoshop needed.
 
+![White Airbus A320 with teal tail, engines and sharklets, parked at an airport in the simulator](docs/images/lumen_a320.webp)
+
+*Lumen Air, a fictional airline, on the Fenix A320 in MSFS 2024. Built from
+[`specs/examples/lumen_a320.toml`](specs/examples/lumen_a320.toml).*
+
 > **Status:** pre-release. Checked in the sim on the A319, A320 and A321, CFM and IAE, sharklets and
 > wingtip fences.
 
@@ -50,6 +55,7 @@ livery format and the gotchas.
 | `references/` | spec format, photo workflow, Fenix livery format, gotchas |
 | `tests/` | `pip install -r requirements-dev.txt`, then `python -m pytest tests` (no kit needed); `regress_n421jw.py` (with the kit) |
 | `fonts/` | DejaVu Sans Bold for titles and registrations |
+| `docs/images/` | screenshot used in this README |
 
 ## Safety
 
@@ -69,9 +75,14 @@ livery format and the gotchas.
 ## Legal
 
 Code and docs are MIT-licensed (`LICENSE`). Third-party components are listed in `THIRD_PARTY_NOTICES.md`.
-This repository contains no Fenix Simulations, Microsoft or Asobo assets: the paint kit, meshes, textures and
+Apart from what is visible in the screenshot above, this repository contains no Fenix Simulations, Microsoft or
+Asobo assets: the paint kit, meshes, textures and
 file headers are read from the user's own installation at run time. The example airlines and their marks are
 fictional and original to this repo.
+
+Microsoft Flight Simulator 2024 © Microsoft Corporation. The screenshot was created under Microsoft's
+["Game Content Usage Rules"](https://www.xbox.com/en-US/developers/rules) using assets from Microsoft Flight Simulator 2024,
+and it is not endorsed by or affiliated with Microsoft. It is not covered by this repository's MIT licence.
 
 Recreating a real airline's livery for your own use is up to you; the airline's names, logos and trade dress
 belong to it, so check before publishing such a livery.
