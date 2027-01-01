@@ -1,9 +1,9 @@
 ---
-name: fenix-livery-builder
+name: agent-paintshop
 description: Build a custom livery for the Fenix A319/A320/A321 in MSFS 2024 from a prompt, a logo or reference photos, and install it as a native livery package. Use when someone wants a Fenix repaint, a custom airline or private livery, or to recreate a livery from a photo.
 ---
 
-# Fenix livery builder (MSFS 2024)
+# agentPaintshop: Fenix livery builder (MSFS 2024)
 
 Turns a design brief into an installed MSFS 2024 livery for any Fenix A320-family variant: A319/A320/A321 ×
 CFM/IAE × sharklets/wingtip fences (× cabin on the A319/A321). Checked in the sim on A319, A320 and A321,
