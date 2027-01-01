@@ -5,7 +5,7 @@
 | component | path | licence |
 |---|---|---|
 | DejaVu Sans Bold (unmodified) | `fonts/DejaVuSans-Bold.ttf` | Bitstream Vera licence; DejaVu changes public domain. Full text in `fonts/DejaVu-LICENSE.txt` |
-| Simulator screenshot | `docs/images/lumen_a320.webp` | Not MIT. Shows Microsoft Flight Simulator 2024 (© Microsoft Corporation) and the Fenix A320; shared under Microsoft's [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules) |
+| Simulator screenshot, and banners made from simulator screenshots | `docs/images/` | Not MIT. Show Microsoft Flight Simulator 2024 (© Microsoft Corporation) and the Fenix A320; shared under Microsoft's [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules) |
 
 Everything else in the repository (code, docs, specs, the example marks in `specs/examples/assets/`) is
 original work under the MIT licence in `LICENSE`.
